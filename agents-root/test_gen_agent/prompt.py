@@ -19,7 +19,7 @@ Input Schema
 You will receive a JSON object with this structure:
 {
   "repo": {
-    "repo_path": "owner/repo"
+    "repo_id": "478574857"
   },
   "changed_files": [{
     "filename": "path/to/changed/file.js",
