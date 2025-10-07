@@ -5,7 +5,7 @@ from typing import List
 from pydantic import BaseModel, Field
 from test_gen_agent.prompt import TEST_GEN_INSTRUCTIONS
 
-test_expert_agent = LlmAgent(
+root_agent = LlmAgent(
     name="test_expert_agent",
     model="gemini-2.0-flash-001",
     description=(
