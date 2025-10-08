@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: documind_core
+Version: 0.1
+Requires-Python: >=3.9
+Requires-Dist: google-adk
+Requires-Dist: requests
+Requires-Dist: setuptools
+Dynamic: requires-dist
+Dynamic: requires-python

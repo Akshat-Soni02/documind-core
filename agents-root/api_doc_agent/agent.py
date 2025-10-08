@@ -1,5 +1,5 @@
 from google.adk.agents import LlmAgent
-from tools.git_tools import get_file_content, get_dir_content
+from tools.git_tools import get_file_content, get_dir_content,get_repo_tree
 from tools.vector_tools import semantic_search
 from typing import List
 from pydantic import BaseModel, Field
@@ -13,5 +13,11 @@ api_doc_agent = LlmAgent(
         "An expert agent specializing in API documentation, with a focus on Swagger (OpenAPI) specifications. "
         "It provides insights and answers to ensure high-quality, well-documented APIs."
     ),
-    instruction=API_DOC_AGENT_INSTRUCTIONS
+    instruction=API_DOC_AGENT_INSTRUCTIONS,
+    tools=[
+        get_file_content,
+        get_dir_content,
+        semantic_search,
+        get_repo_tree
+    ]
 )
