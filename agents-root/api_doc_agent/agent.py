@@ -25,5 +25,5 @@ api_doc_agent = LlmAgent(
         semantic_search,
         get_repo_tree
     ],
-    output_model=ApiDocAgentOutput
+    output_schema=ApiDocAgentOutput
 )
