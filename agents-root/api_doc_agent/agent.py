@@ -5,6 +5,11 @@ from typing import List
 from pydantic import BaseModel, Field
 from api_doc_agent.prompt import API_DOC_AGENT_INSTRUCTIONS
 
+class ApiDocAgentOutput(BaseModel):
+    diffs: List[str] = Field(
+        description="List containing a single unified diff string (or empty if no changes). "
+    )
+
 # Define the agent
 api_doc_agent = LlmAgent(
     name="api_doc_agent",
@@ -19,5 +24,6 @@ api_doc_agent = LlmAgent(
         get_dir_content,
         semantic_search,
         get_repo_tree
-    ]
+    ],
+    output_schema=ApiDocAgentOutput
 )
