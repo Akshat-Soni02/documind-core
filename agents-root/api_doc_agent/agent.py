@@ -8,7 +8,6 @@ from api_doc_agent.prompt import API_DOC_AGENT_INSTRUCTIONS
 class ApiDocAgentOutput(BaseModel):
     diffs: List[str] = Field(
         description="List containing a single unified diff string (or empty if no changes). "
-                    "Maintains consistent output structure with other agents."
     )
 
 # Define the agent
