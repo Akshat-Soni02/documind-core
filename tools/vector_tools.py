@@ -1,7 +1,7 @@
 import requests
 import os
 
-API_URL = os.environ.get("API_URL", "http://localhost:8000")
+API_URL = os.environ.get("TOOLS_URL")
 
 def semantic_search(vector_repo_id: str, query: str) -> str:
     """Performs a semantic search across the codebase for snippets similar to the query.

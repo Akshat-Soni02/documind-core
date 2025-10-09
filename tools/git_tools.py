@@ -1,7 +1,7 @@
 import requests
 import os
 
-API_URL = os.environ.get("API_URL", "http://localhost:8000")
+API_URL = os.environ.get("TOOLS_URL")
 
 def get_file_content(repo_id: str, file_path: str, branch_name: str) -> str:
     """Fetches the content of a single file from a Git repository.
