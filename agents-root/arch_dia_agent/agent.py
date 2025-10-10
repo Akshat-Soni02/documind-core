@@ -12,9 +12,9 @@ class ArchDiaAgentOutput(BaseModel):
     )
 
 # Define the agent
-arch_dia_agent = LlmAgent(
+root_agent = LlmAgent(
     name="arch_dia_agent",
-    model="gemini-2.0-flash-001",
+    model="gemini-2.5-flash-lite",
     description=(
         "An autonomous, world-class Architecture Diagram Engineer specializing in generating comprehensive, "
         "accurate Mermaid.js architecture diagrams that perfectly represent system structure, components, and relationships."
