@@ -14,7 +14,7 @@ class TestAgentOutput(BaseModel):
     )
 
 generate_content_config=types.GenerateContentConfig(
-    temperature=0.9,
+    temperature=0.5,
 )
 
 # use PlanReActPlanner(), for those models who doesn't have thinking capability by default

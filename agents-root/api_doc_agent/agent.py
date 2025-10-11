@@ -12,8 +12,9 @@ class ApiDocAgentOutput(BaseModel):
         description="List containing a single unified diff string (or empty if no changes). "
     )
 
+
 generate_content_config=types.GenerateContentConfig(
-    temperature=0.9,
+    temperature=0.5,
 )
 
 class RepoInfo(BaseModel):
