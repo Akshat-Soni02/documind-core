@@ -1,93 +1,379 @@
-# DocuMind-core
+# DocuMind Core
 
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://python.org)
+[![Google ADK](https://img.shields.io/badge/Google-ADK-green.svg)](https://github.com/google/adk)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+DocuMind Core is an intelligent documentation automation platform that leverages AI agents to maintain and generate comprehensive project documentation. Built on Google's Agent Development Kit (ADK), it provides specialized agents for API documentation, architecture diagrams, and test generation.
 
-## Getting started
+## 🚀 Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 🤖 AI-Powered Agents
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **API Documentation Agent**: Automatically maintains Swagger/OpenAPI specifications based on code changes
+- **Architecture Diagram Agent**: Generates and maintains Mermaid.js architecture diagrams
+- **Test Generation Agent**: Creates and updates test suites to match source code changes
 
-## Add your files
+### 🛠️ Core Capabilities
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- **Semantic Code Analysis**: Uses vector-based semantic search to understand code relationships
+- **Git Integration**: Seamlessly integrates with Git repositories for file and tree operations
+- **Unified Diff Generation**: Produces precise, syntactically correct patches for documentation updates
+- **Multi-Format Support**: Handles YAML, JSON, and Mermaid diagram formats
+- **Context-Aware Updates**: Maintains consistency with existing documentation styles and conventions
+
+## 📋 Table of Contents
+
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Architecture](#architecture)
+- [Agents](#agents)
+- [Tools](#tools)
+- [Configuration](#configuration)
+- [Usage Examples](#usage-examples)
+- [API Reference](#api-reference)
+- [Contributing](#contributing)
+- [License](#license)
+
+## 🛠️ Installation
+
+### Prerequisites
+
+- Python 3.9 or higher
+- Git access to target repositories
+- Vector database setup (for semantic search)
+
+### Install from Source
+
+```bash
+# Clone the repository
+git clone https://gitlab.com/aivolve1/documind-core.git
+cd documind-core
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install the package
+pip install -e .
+```
+
+### Dependencies
+
+Core dependencies include:
+- `google-adk`: Google's Agent Development Kit
+- `requests`: HTTP client for API interactions
+- `setuptools`: Package management
+
+## 🚀 Quick Start
+
+### Basic Setup
+
+1. **Set Environment Variables**:
+   ```bash
+   export TOOLS_URL="https://your-tools-api-url"
+   ```
+
+2. **Initialize an Agent**:
+   ```python
+   from agents_root.api_doc_agent.agent import root_agent as api_agent
+   
+   # Configure input
+   input_data = {
+       "repo": {
+           "repo_id": "owner/repository",
+           "vector_repo_id": "vector-repo-id",
+           "branch_name": "main"
+       },
+       "files": [
+           {
+               "filename": "src/api/users.py",
+               "before_content": "# Old content",
+               "after_content": "# New content"
+           }
+       ]
+   }
+   
+   # Generate documentation updates
+   result = api_agent.run(input_data)
+   ```
+
+## 🏗️ Architecture
+
+DocuMind Core follows a modular agent-based architecture:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/aivolve1/documind-core.git
-git branch -M main
-git push -uf origin main
+documind-core/
+├── agents-root/           # AI Agent implementations
+│   ├── api_doc_agent/    # API documentation agent
+│   ├── arch_dia_agent/   # Architecture diagram agent
+│   └── test_gen_agent/   # Test generation agent
+├── tools/                # Shared utility tools
+│   ├── git_tools.py      # Git repository operations
+│   └── vector_tools.py   # Semantic search capabilities
+└── setup.py             # Package configuration
 ```
 
-## Integrate with your tools
+### Key Components
 
-- [ ] [Set up project integrations](https://gitlab.com/aivolve1/documind-core/-/settings/integrations)
+- **Agents**: Specialized AI models for different documentation tasks
+- **Tools**: Reusable utilities for Git operations and semantic search
+- **Schemas**: Pydantic models for input/output validation
+- **Prompts**: Detailed instructions for each agent's behavior
 
-## Collaborate with your team
+## 🤖 Agents
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### API Documentation Agent
 
-## Test and Deploy
+**Purpose**: Maintains Swagger/OpenAPI specifications automatically.
 
-Use the built-in continuous integration in GitLab.
+**Capabilities**:
+- Analyzes code changes to identify API modifications
+- Updates OpenAPI/Swagger files with new endpoints, parameters, and schemas
+- Maintains consistency with existing documentation styles
+- Supports both Swagger 2.0 and OpenAPI 3.x formats
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+**Usage**:
+```python
+from agents_root.api_doc_agent.agent import root_agent
 
-***
+# Input schema: APIDocAgentInput
+# Output schema: ApiDocAgentOutput (unified diffs)
+```
 
-# Editing this README
+### Architecture Diagram Agent
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Purpose**: Generates and maintains Mermaid.js architecture diagrams.
 
-## Suggestions for a good README
+**Capabilities**:
+- Creates comprehensive system architecture diagrams
+- Updates existing diagrams based on code changes
+- Supports multiple diagram types (flowcharts, class diagrams, sequence diagrams)
+- Analyzes component relationships and data flow
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Usage**:
+```python
+from agents_root.arch_dia_agent.agent import arch_dia_agent
 
-## Name
-Choose a self-explaining name for your project.
+# Input schema: ArchDiaAgentInput
+# Output schema: ArchDiaAgentOutput (unified diffs)
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Test Generation Agent
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Purpose**: Automatically generates and updates test suites.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**Capabilities**:
+- Analyzes source code changes to determine test requirements
+- Generates comprehensive test cases covering edge cases and error conditions
+- Maintains consistency with existing testing frameworks and conventions
+- Supports multiple testing frameworks (pytest, jest, junit, etc.)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+**Usage**:
+```python
+from agents_root.test_gen_agent.agent import root_agent
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Input schema: TestAgentInput
+# Output schema: TestAgentOutput (unified diffs)
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 🛠️ Tools
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Git Tools (`git_tools.py`)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Provides essential Git repository operations:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- `get_file_content(repo_id, file_path, branch_name)`: Retrieves file contents
+- `get_dir_content(repo_id, dir_path, branch_name)`: Lists directory contents
+- `get_repo_tree(repo_id, branch_name)`: Gets complete repository structure
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Vector Tools (`vector_tools.py`)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Enables semantic code analysis:
 
-## License
-For open source projects, say how it is licensed.
+- `semantic_search(vector_repo_id, query)`: Performs semantic search across codebase
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## ⚙️ Configuration
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `TOOLS_URL` | Base URL for tools API | Yes |
+
+### Agent Configuration
+
+Each agent uses Google's Gemini 2.5 Flash Lite model with:
+- Temperature: 0.9 (for creative output)
+- Thinking budget: 1024 tokens
+- Built-in planner for complex reasoning
+
+## 📖 Usage Examples
+
+### API Documentation Update
+
+```python
+from agents_root.api_doc_agent.agent import root_agent
+
+# Example: Adding a new API endpoint
+input_data = {
+    "repo": {
+        "repo_id": "myorg/myapi",
+        "vector_repo_id": "myapi-vector",
+        "branch_name": "feature/new-endpoint"
+    },
+    "files": [
+        {
+            "filename": "src/routes/users.py",
+            "before_content": "# Original route definitions",
+            "after_content": "# Original routes + new /users/{id}/profile endpoint"
+        }
+    ]
+}
+
+result = root_agent.run(input_data)
+# Returns unified diffs for swagger.yaml updates
+```
+
+### Architecture Diagram Generation
+
+```python
+from agents_root.arch_dia_agent.agent import arch_dia_agent
+
+# Example: Updating architecture after adding microservice
+input_data = {
+    "repo": {
+        "repo_id": "myorg/monolith",
+        "vector_repo_id": "monolith-vector",
+        "branch_name": "feature/microservice-split"
+    },
+    "files": [
+        {
+            "filename": "src/services/payment.py",
+            "before_content": "# Monolithic payment service",
+            "after_content": "# Microservice payment service with external API calls"
+        }
+    ]
+}
+
+result = arch_dia_agent.run(input_data)
+# Returns unified diffs for architecture.mmd updates
+```
+
+### Test Suite Updates
+
+```python
+from agents_root.test_gen_agent.agent import root_agent
+
+# Example: Adding tests for new validation logic
+input_data = {
+    "repo": {
+        "repo_id": "myorg/validation",
+        "vector_repo_id": "validation-vector",
+        "branch_name": "feature/email-validation"
+    },
+    "files": [
+        {
+            "filename": "src/validators/user.py",
+            "before_content": "# Basic user validation",
+            "after_content": "# Enhanced validation with email format checking"
+        }
+    ]
+}
+
+result = root_agent.run(input_data)
+# Returns unified diffs for test_user.py updates
+```
+
+## 📚 API Reference
+
+### Input Schemas
+
+All agents share common input structure:
+
+```python
+class RepoInfo(BaseModel):
+    repo_id: str
+    vector_repo_id: str
+    branch_name: str
+
+class FileChange(BaseModel):
+    filename: str
+    before_content: str
+    after_content: str
+
+class AgentInput(BaseModel):
+    repo: RepoInfo
+    files: List[FileChange]
+```
+
+### Output Schemas
+
+All agents return unified diff format:
+
+```python
+class AgentOutput(BaseModel):
+    diffs: List[str]  # List of unified diff strings
+```
+
+### Error Handling
+
+- All tools return error messages prefixed with "Error:"
+- HTTP errors include status codes and detailed messages
+- Network failures are gracefully handled with descriptive messages
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these guidelines:
+
+### Development Setup
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Install development dependencies: `pip install -r requirements.txt`
+4. Make your changes
+5. Run tests: `python -m pytest tests/`
+6. Commit your changes: `git commit -m 'Add amazing feature'`
+7. Push to the branch: `git push origin feature/amazing-feature`
+8. Open a Pull Request
+
+### Code Style
+
+- Follow PEP 8 for Python code
+- Use type hints for all function parameters and return values
+- Write comprehensive docstrings for all public functions
+- Maintain consistent naming conventions
+
+### Testing
+
+- Write unit tests for new functionality
+- Ensure all existing tests pass
+- Test with multiple repository types and configurations
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- **Documentation**: Check this README and inline code documentation
+- **Issues**: Report bugs and request features via [GitLab Issues](https://gitlab.com/aivolve1/documind-core/-/issues)
+- **Discussions**: Join community discussions in [GitLab Discussions](https://gitlab.com/aivolve1/documind-core/-/discussions)
+
+## 🗺️ Roadmap
+
+- [ ] Support for additional documentation formats (Markdown, AsciiDoc)
+- [ ] Integration with popular CI/CD platforms
+- [ ] Webhook support for real-time updates
+- [ ] Multi-language support for documentation generation
+- [ ] Advanced diagram types (C4, PlantUML)
+- [ ] Performance optimizations for large repositories
+
+## 🙏 Acknowledgments
+
+- Google ADK team for the powerful agent development framework
+- Mermaid.js community for excellent diagramming capabilities
+- OpenAPI/Swagger community for comprehensive API documentation standards
+
+---
+
+**DocuMind Core** - Intelligent documentation automation for modern software development.
