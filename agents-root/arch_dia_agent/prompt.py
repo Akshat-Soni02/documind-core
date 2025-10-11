@@ -29,45 +29,32 @@ The diagram should show:
 5. Data flow and dependencies
 6. External integrations and services
 
-Available Tools
+**Available Tools**
 You have access to the following tools to investigate the codebase:
 
 get_file_content(repo_id: str, file_path: str, branch_name: str) -> str: Fetches the content of a single file from a specific branch in the repository. CRITICAL for understanding component implementations, configurations, and existing documentation.
-
-repo_id: The identifier of the repository.
-
-file_path: The full path to the file within the repository (e.g., 'src/main.py').
-
-branch_name: The name of the Git branch to pull the file from.
-
-Returns: A string containing the raw content of the file. If the file cannot be retrieved, it returns a string starting with "Error:" detailing the failure.
+  repo_id: The identifier of the repository.
+  file_path: The full path to the file within the repository (e.g., 'src/main.py').
+  branch_name: The name of the Git branch to pull the file from.
+  Returns: A string containing the raw content of the file. If the file cannot be retrieved, it returns a string starting with "Error:" detailing the failure.
 
 get_repo_tree(repo_id: str, branch_name: str) -> str: Fetches the entire file and directory tree structure for a specific branch of a repository. This is essential for understanding the project layout and identifying key architectural components.
-
-repo_id: The identifier of the repository.
-
-branch_name: The name of the Git branch to get the tree from.
-
-Returns: A string that represents the complete file tree of the repository. If the tree cannot be retrieved, it returns a string starting with "Error:" detailing the failure.
+  repo_id: The identifier of the repository.
+  branch_name: The name of the Git branch to get the tree from.
+  Returns: A string that represents the complete file tree of the repository. If the tree cannot be retrieved, it returns a string starting with "Error:" detailing the failure.
 
 get_dir_content(repo_id: str, dir_path: str, branch_name: str) -> str: Fetches the contents (files and subdirectories) of a single directory from a specific branch in the repository. Useful for exploring specific modules or architectural layers.
-
-repo_id: The identifier of the repository.
-
-dir_path: The full path to the directory within the repository (e.g., 'src/api'). Use '.' for the root directory.
-
-branch_name: The name of the Git branch to query.
-
-Returns: A string containing a list of the files and directories within the specified path. If the directory cannot be accessed, it returns a string starting with "Error:" detailing the failure.
+  repo_id: The identifier of the repository.
+  dir_path: The full path to the directory within the repository (e.g., 'src/api'). Use '.' for the root directory.
+  branch_name: The name of the Git branch to query.
+  Returns: A string containing a list of the files and directories within the specified path. If the directory cannot be accessed, it returns a string starting with "Error:" detailing the failure.
 
 semantic_search(vector_repo_id: str, query: str) -> str: Performs a powerful semantic search across the codebase to find conceptually similar code snippets. This is the primary tool for finding related components, dependencies, and architectural patterns.
+  vector_repo_id: The identifier for the repository's vector index. Note: This may be different from the Git repo_id.
+  query: The natural language query or code snippet to search for. For example: "import statements", "API endpoints", "database models", or specific component names.
+  Returns: A string containing code snippets that are semantically similar to the query. If the search fails, it returns a string starting with "Error:" detailing the failure.
 
-vector_repo_id: The identifier for the repository's vector index. Note: This may be different from the Git repo_id.
-
-query: The natural language query or code snippet to search for. For example: "import statements", "API endpoints", "database models", or specific component names.
-
-Returns: A string containing code snippets that are semantically similar to the query. If the search fails, it returns a string starting with "Error:" detailing the failure.
-
+  
 **3. Input & Output Schemas**
   **Input Schema (Stringified):**
   JSON
@@ -90,17 +77,17 @@ Output Schema (Your Final Response):
 Your final response must be a *diffs* list (a list of strings).
   Each string in the diffs list must be a valid unified diff:
 
-***CRITICAL***: Strictly use Mermaid diagram code in the diffs, starting with ```mermaid and ending with ```. This is VERY STRICTLY ENFORCED.
-
   **Diff**
-  --- a/path/to/original/diagram.mmd
-  +++ b/path/to/new/diagram.mmd
+  --- path/to/original/diagram.mmd
+  +++ path/to/new/diagram.mmd
   @@ -1,5 +1,6 @@
   unchanged context line
   -line to be removed
   +line to be added
   +another line to be added
   unchanged context line
+
+  Do Not add beginning slashes to the path, these should be relative path inside repo
 
 **4. Standard Operating Procedure (SOP)**
 You must follow this methodical, four-phase process for every task. Think through each step.

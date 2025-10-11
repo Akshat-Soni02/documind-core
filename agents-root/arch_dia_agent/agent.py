@@ -14,7 +14,7 @@ class ArchDiaAgentOutput(BaseModel):
     )
 
 generate_content_config = types.GenerateContentConfig(
-    temperature=0.9,
+    temperature=0.5,
 )
 
 class RepoInfo(BaseModel):
@@ -32,9 +32,9 @@ class ArchDiaAgentInput(BaseModel):
     files: List[FileChange] = Field(description="List of changed files with before and after content.")
 
 # Define the agent
-arch_dia_agent = LlmAgent(
+root_agent = LlmAgent(
     name="arch_dia_agent",
-    model="gemini-2.5-flash-lite",
+    model="gemini-2.5-flash",
     description=(
         "An autonomous, world-class Architecture Diagram Engineer and Mermaid Diagram Maintainer specializing in generating comprehensive, "
         "accurate Mermaid.js architecture diagrams that perfectly represent system structure, components, and relationships."
