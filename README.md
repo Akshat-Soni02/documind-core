@@ -9,7 +9,7 @@
 
 **DocuMind Core** is an intelligent documentation automation platform that leverages AI agents to maintain and generate comprehensive project documentation. Built on Google's Agent Development Kit (ADK), it provides specialized agents for API documentation, architecture diagrams, and test generation.
 
-## 🚀 Quick Start
+## Quick Start
 
 Get DocuMind Core running in 5 steps:
 
@@ -41,15 +41,15 @@ Get DocuMind Core running in 5 steps:
    git apply generated.patch
    ```
 
-## 🚀 Features
+## Features
 
-### 🤖 AI-Powered Agents
+### AI-Powered Agents
 
 - **API Documentation Agent**: Automatically maintains Swagger/OpenAPI specifications based on code changes
 - **Architecture Diagram Agent**: Generates and maintains Mermaid.js architecture diagrams
 - **Test Generation Agent**: Creates and updates test suites to match source code changes
 
-### 🛠️ Core Capabilities
+### Core Capabilities
 
 - **Semantic Code Analysis**: Uses vector-based semantic search to understand code relationships
 - **Git Integration**: Seamlessly integrates with Git repositories for file and tree operations
@@ -57,7 +57,7 @@ Get DocuMind Core running in 5 steps:
 - **Multi-Format Support**: Handles YAML, JSON, and Mermaid diagram formats
 - **Context-Aware Updates**: Maintains consistency with existing documentation styles and conventions
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Quick Start](#-quick-start)
 - [Installation](#-installation)
@@ -73,7 +73,7 @@ Get DocuMind Core running in 5 steps:
 - [Authors and acknowledgment](#-authors-and-acknowledgment)
 - [License](#-license)
 
-## 🛠️ Installation
+## Installation
 
 ### Prerequisites
 
@@ -112,7 +112,7 @@ Core dependencies include:
 - `requests`: HTTP client for API interactions
 - `setuptools`: Package management
 
-## ⚙️ Configuration
+## Configuration
 
 | NAME | REQUIRED | DEFAULT | EXAMPLE | DESCRIPTION |
 | ---- | -------- | ------- | ------- | ----------- |
@@ -135,7 +135,7 @@ LOG_LEVEL=INFO
 TIMEOUT=30
 ```
 
-## 📖 Usage
+## Usage
 
 ### API Documentation Updates
 
@@ -179,7 +179,7 @@ result = test_agent.run(input_data)
 # Returns unified diffs for test files
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 DocuMind Core follows a modular agent-based architecture:
 
@@ -239,7 +239,7 @@ graph TB
 - **Schemas**: Pydantic models for input/output validation
 - **Prompts**: Detailed instructions for each agent's behavior
 
-## 🔌 API
+## API
 
 DocuMind Core provides a comprehensive REST API for all agent operations. The API is fully documented using OpenAPI 3.0 specification.
 
@@ -287,7 +287,7 @@ curl -X POST "https://api.documind-core.com/v1/agents/architecture-diagram" \
       "repo_id": "myorg/monolith",
       "vector_repo_id": "monolith-vector",
       "branch_name": "main"
-    },
+            },
     "files": [
       {
         "filename": "src/services/payment.py",
@@ -295,7 +295,7 @@ curl -X POST "https://api.documind-core.com/v1/agents/architecture-diagram" \
         "after_content": "# Microservice with external API"
       }
     ]
-  }'
+    }'
 ```
 
 #### Test Generation Agent
@@ -319,7 +319,7 @@ curl -X POST "https://api.documind-core.com/v1/agents/test-generation" \
   }'
 ```
 
-## 🛠️ Tools
+## Tools
 
 ### Git Tools (`git_tools.py`)
 
@@ -335,7 +335,7 @@ Enables semantic code analysis:
 
 - `semantic_search(vector_repo_id, query)`: Performs semantic search across codebase
 
-## ⚙️ Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -350,7 +350,7 @@ Each agent uses Google's Gemini 2.5 Flash Lite model with:
 - Thinking budget: 1024 tokens
 - Built-in planner for complex reasoning
 
-## 📖 Usage Examples
+## Usage Examples
 
 ### API Documentation Update
 
@@ -427,7 +427,7 @@ result = root_agent.run(input_data)
 # Returns unified diffs for test_user.py updates
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Running Tests
 
@@ -467,7 +467,7 @@ The project includes a comprehensive CI/CD pipeline that runs:
 - **Documentation Validation**: Markdown linting, OpenAPI validation
 - **Build Verification**: Package building and validation
 
-## 🚀 Deployment
+## Deployment
 
 ### Docker Deployment
 
@@ -516,7 +516,7 @@ spec:
 - **Azure**: Container Instances, AKS
 - **Heroku**: Container deployment
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
@@ -538,7 +538,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for deta
 - Update documentation for new features
 - Follow PEP 8 style guidelines
 
-## 🔒 Security
+## Security
 
 Please see [SECURITY.md](SECURITY.md) for security policies and vulnerability reporting.
 
@@ -549,25 +549,25 @@ Please see [SECURITY.md](SECURITY.md) for security policies and vulnerability re
 - **Authentication**: API key-based authentication
 - **Encryption**: All communications encrypted
 
-## 📝 Changelog
+## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and changes.
 
-## 📚 Documentation
+## Documentation
 
 - **Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **Usage Guide**: [docs/USAGE.md](docs/USAGE.md)
 - **API Reference**: [openapi.yaml](openapi.yaml)
 - **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## 🆘 Support
+## Support
 
 - **Documentation**: Check the [docs/](docs/) directory
 - **Issues**: Report bugs via [GitLab Issues](https://gitlab.com/aivolve1/documind-core/-/issues)
 - **Discussions**: Join community discussions in [GitLab Discussions](https://gitlab.com/aivolve1/documind-core/-/discussions)
 - **Security**: Report security issues via [SECURITY.md](SECURITY.md)
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Support for additional documentation formats (Markdown, AsciiDoc)
 - [ ] Integration with popular CI/CD platforms
@@ -587,7 +587,7 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and changes.
   - Mermaid.js community for excellent diagramming capabilities
   - OpenAPI/Swagger community for comprehensive API documentation standards
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
@@ -595,4 +595,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **DocuMind Core** - Intelligent documentation automation for modern software development.
 
-*Built with ❤️ using Google's Agent Development Kit*
+*Built with Google's Agent Development Kit*
