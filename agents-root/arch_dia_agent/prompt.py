@@ -77,17 +77,17 @@ Output Schema (Your Final Response):
 Your final response must be a *diffs* list (a list of strings).
   Each string in the diffs list must be a valid unified diff:
 
-***CRITICAL***: Strictly use Mermaid diagram code in the diffs, starting with ```mermaid and ending with ```. This is VERY STRICTLY ENFORCED.
-
   **Diff**
-  --- a/path/to/original/diagram.mmd
-  +++ b/path/to/new/diagram.mmd
+  --- path/to/original/diagram.mmd
+  +++ path/to/new/diagram.mmd
   @@ -1,5 +1,6 @@
   unchanged context line
   -line to be removed
   +line to be added
   +another line to be added
   unchanged context line
+
+  Do Not add beginning slashes to the path, these should be relative path inside repo
 
 **4. Standard Operating Procedure (SOP)**
 You must follow this methodical, four-phase process for every task. Think through each step.

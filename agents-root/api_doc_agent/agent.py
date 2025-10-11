@@ -35,7 +35,7 @@ class APIDocAgentInput(BaseModel):
 # Define the agent
 root_agent = LlmAgent(
     name="api_doc_agent",
-    model="gemini-2.5-flash-lite",
+    model="gemini-2.5-flash",
     description=(
         "An expert agent specializing in API documentation, with a focus on Swagger (OpenAPI) specifications. "
         "It provides insights and answers to ensure high-quality, well-documented APIs."

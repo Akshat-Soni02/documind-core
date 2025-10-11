@@ -37,7 +37,7 @@ class TestAgentInput(BaseModel):
 
 root_agent = LlmAgent(
     name="test_gen_agent",
-    model="gemini-2.5-flash-lite",
+    model="gemini-2.5-flash",
     description=(
         "Autonomously analyzes source code diffs and generates the corresponding diff patch "
         "to add, update, or remove tests, ensuring the test suite remains synchronized with the code."

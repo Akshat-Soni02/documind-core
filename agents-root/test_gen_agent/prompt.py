@@ -44,8 +44,8 @@ Your final response must be a *diffs* list (a list of strings).
   Each string in the diffs list must be a valid unified diff:
 
   **Diff**
-  --- a/path/to/original/test_file.py
-  +++ b/path/to/new/test_file.py
+  --- path/to/original/test_file.py
+  +++ path/to/new/test_file.py
   @@ -1,5 +1,6 @@
   unchanged context line
   -line to be removed
