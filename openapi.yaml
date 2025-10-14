@@ -1,0 +1,603 @@
+openapi: 3.0.3
+info:
+  title: DocuMind Core API
+  description: |
+    DocuMind Core provides AI-powered agents for automated documentation generation and maintenance.
+    This API allows you to interact with specialized agents for API documentation, architecture diagrams, and test generation.
+  version: 0.1.0
+  contact:
+    name: DocuMind Core Support
+    email: support@aivolve.com
+    url: https://gitlab.com/aivolve1/documind-core
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: https://gitlab.com/aivolve1/documind-core/-/blob/main/LICENSE
+
+servers:
+  - url: https://api.documind-core.com/v1
+    description: Production server
+  - url: https://staging-api.documind-core.com/v1
+    description: Staging server
+  - url: http://localhost:8000/v1
+    description: Local development server
+
+tags:
+  - name: agents
+    description: AI agent operations
+  - name: tools
+    description: Utility tools for repository operations
+  - name: health
+    description: System health and status
+
+paths:
+  /health:
+    get:
+      tags:
+        - health
+      summary: Health check
+      description: Check the health status of the DocuMind Core service
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: "healthy"
+                timestamp: "2024-01-15T10:30:00Z"
+                version: "0.1.0"
+
+  /agents/api-doc:
+    post:
+      tags:
+        - agents
+      summary: Generate API documentation updates
+      description: |
+        Analyzes code changes and generates unified diffs to update Swagger/OpenAPI specifications.
+        The agent maintains consistency with existing documentation styles and conventions.
+      operationId: generateApiDoc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiDocAgentInput'
+            examples:
+              new_endpoint:
+                summary: Adding a new API endpoint
+                value:
+                  repo:
+                    repo_id: "myorg/myapi"
+                    vector_repo_id: "myapi-vector"
+                    branch_name: "feature/new-endpoint"
+                  files:
+                    - filename: "src/routes/users.py"
+                      before_content: "# Original route definitions"
+                      after_content: "# Original routes + new /users/{id}/profile endpoint"
+      responses:
+        '200':
+          description: Successfully generated API documentation updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiDocAgentOutput'
+              example:
+                diffs:
+                  - |
+                    --- a/docs/swagger.yaml
+                    +++ b/docs/swagger.yaml
+                    @@ -12,6 +12,15 @@
+                      paths:
+                        /users:
+                          get:
+                            summary: List users
+                    +        /users/{id}/profile:
+                    +          get:
+                    +            summary: Get user profile
+                    +            parameters:
+                    +              - name: id
+                    +                in: path
+                    +                required: true
+                    +                schema:
+                    +                  type: integer
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /agents/architecture-diagram:
+    post:
+      tags:
+        - agents
+      summary: Generate architecture diagram updates
+      description: |
+        Analyzes code changes and generates or updates Mermaid.js architecture diagrams.
+        The agent creates comprehensive system diagrams showing components, relationships, and data flow.
+      operationId: generateArchitectureDiagram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArchDiaAgentInput'
+            examples:
+              microservice_split:
+                summary: Adding a microservice
+                value:
+                  repo:
+                    repo_id: "myorg/monolith"
+                    vector_repo_id: "monolith-vector"
+                    branch_name: "feature/microservice-split"
+                  files:
+                    - filename: "src/services/payment.py"
+                      before_content: "# Monolithic payment service"
+                      after_content: "# Microservice payment service with external API calls"
+      responses:
+        '200':
+          description: Successfully generated architecture diagram updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArchDiaAgentOutput'
+              example:
+                diffs:
+                  - |
+                    --- a/docs/architecture.mmd
+                    +++ b/docs/architecture.mmd
+                    @@ -1,5 +1,8 @@
+                    graph TD
+                      Client -->|HTTP| LoadBalancer
+                      LoadBalancer --> AppServer
+                    -  AppServer --> Database[(Postgres)]
+                    +  AppServer --> PaymentService[Payment Service]
+                    +  PaymentService --> Database[(Postgres)]
+                    +  PaymentService --> ExternalAPI[External Payment API]
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /agents/test-generation:
+    post:
+      tags:
+        - agents
+      summary: Generate test updates
+      description: |
+        Analyzes code changes and generates unified diffs to update test suites.
+        The agent creates comprehensive test cases covering edge cases and error conditions.
+      operationId: generateTests
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestAgentInput'
+            examples:
+              validation_logic:
+                summary: Adding validation logic
+                value:
+                  repo:
+                    repo_id: "myorg/validation"
+                    vector_repo_id: "validation-vector"
+                    branch_name: "feature/email-validation"
+                  files:
+                    - filename: "src/validators/user.py"
+                      before_content: "# Basic user validation"
+                      after_content: "# Enhanced validation with email format checking"
+      responses:
+        '200':
+          description: Successfully generated test updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestAgentOutput'
+              example:
+                diffs:
+                  - |
+                    --- a/tests/test_user.py
+                    +++ b/tests/test_user.py
+                    @@ -15,6 +15,12 @@
+                      def test_validate_user_success():
+                          assert validate_user("john@example.com") == True
+                      
+                    +  def test_validate_user_invalid_email():
+                    +      assert validate_user("invalid-email") == False
+                    +  
+                    +  def test_validate_user_empty_email():
+                    +      assert validate_user("") == False
+                    +
+                      def test_validate_user_none():
+                          assert validate_user(None) == False
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /tools/git/get-content:
+    post:
+      tags:
+        - tools
+      summary: Get file or directory content
+      description: Retrieves the content of a file or directory from a Git repository
+      operationId: getGitContent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GitContentRequest'
+            examples:
+              file_content:
+                summary: Get file content
+                value:
+                  repo_id: "myorg/myrepo"
+                  path: "src/main.py"
+                  ref: "main"
+              dir_content:
+                summary: Get directory content
+                value:
+                  repo_id: "myorg/myrepo"
+                  path: "src/"
+                  ref: "main"
+      responses:
+        '200':
+          description: Successfully retrieved content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitContentResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: File or directory not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /tools/git/get-tree:
+    post:
+      tags:
+        - tools
+      summary: Get repository tree
+      description: Retrieves the complete file and directory tree structure of a repository
+      operationId: getGitTree
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GitTreeRequest'
+            example:
+              repo_id: "myorg/myrepo"
+              ref: "main"
+      responses:
+        '200':
+          description: Successfully retrieved repository tree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitTreeResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /tools/vector/query:
+    post:
+      tags:
+        - tools
+      summary: Semantic search
+      description: Performs semantic search across the codebase for similar code snippets
+      operationId: semanticSearch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VectorSearchRequest'
+            example:
+              vector_repo_id: "myrepo-vector"
+              query: "authentication middleware"
+      responses:
+        '200':
+          description: Successfully completed semantic search
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VectorSearchResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [healthy, unhealthy]
+          description: Service health status
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp of health check
+        version:
+          type: string
+          description: Service version
+      required:
+        - status
+        - timestamp
+        - version
+
+    RepoInfo:
+      type: object
+      properties:
+        repo_id:
+          type: string
+          description: The identifier of the repository
+          example: "myorg/myrepo"
+        vector_repo_id:
+          type: string
+          description: The vector ID of the repository for semantic search
+          example: "myrepo-vector"
+        branch_name:
+          type: string
+          description: The name of the working branch
+          example: "main"
+      required:
+        - repo_id
+        - vector_repo_id
+        - branch_name
+
+    FileChange:
+      type: object
+      properties:
+        filename:
+          type: string
+          description: Path to the changed file in repository
+          example: "src/api/users.py"
+        before_content:
+          type: string
+          description: Content of the file before the change
+        after_content:
+          type: string
+          description: Content of the file after the change
+      required:
+        - filename
+        - before_content
+        - after_content
+
+    ApiDocAgentInput:
+      type: object
+      properties:
+        repo:
+          $ref: '#/components/schemas/RepoInfo'
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/FileChange'
+          description: List of changed files with before and after content
+      required:
+        - repo
+        - files
+
+    ApiDocAgentOutput:
+      type: object
+      properties:
+        diffs:
+          type: array
+          items:
+            type: string
+          description: List containing unified diff strings for OpenAPI/Swagger files
+      required:
+        - diffs
+
+    ArchDiaAgentInput:
+      type: object
+      properties:
+        repo:
+          $ref: '#/components/schemas/RepoInfo'
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/FileChange'
+          description: List of changed files with before and after content
+      required:
+        - repo
+        - files
+
+    ArchDiaAgentOutput:
+      type: object
+      properties:
+        diffs:
+          type: array
+          items:
+            type: string
+          description: List containing unified diff strings for Mermaid diagram files
+      required:
+        - diffs
+
+    TestAgentInput:
+      type: object
+      properties:
+        repo:
+          $ref: '#/components/schemas/RepoInfo'
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/FileChange'
+          description: List of changed files with before and after content
+      required:
+        - repo
+        - files
+
+    TestAgentOutput:
+      type: object
+      properties:
+        diffs:
+          type: array
+          items:
+            type: string
+          description: List containing unified diff strings for test files
+      required:
+        - diffs
+
+    GitContentRequest:
+      type: object
+      properties:
+        repo_id:
+          type: string
+          description: The identifier of the repository
+          example: "myorg/myrepo"
+        path:
+          type: string
+          description: The path to the file or directory
+          example: "src/main.py"
+        ref:
+          type: string
+          description: The Git reference (branch, tag, or commit)
+          example: "main"
+      required:
+        - repo_id
+        - path
+        - ref
+
+    GitContentResponse:
+      type: object
+      properties:
+        content:
+          type: string
+          description: The content of the file or directory listing
+        path:
+          type: string
+          description: The requested path
+        ref:
+          type: string
+          description: The Git reference used
+      required:
+        - content
+        - path
+        - ref
+
+    GitTreeRequest:
+      type: object
+      properties:
+        repo_id:
+          type: string
+          description: The identifier of the repository
+          example: "myorg/myrepo"
+        ref:
+          type: string
+          description: The Git reference (branch, tag, or commit)
+          example: "main"
+      required:
+        - repo_id
+        - ref
+
+    GitTreeResponse:
+      type: object
+      properties:
+        content:
+          type: string
+          description: The repository tree structure
+        ref:
+          type: string
+          description: The Git reference used
+      required:
+        - content
+        - ref
+
+    VectorSearchRequest:
+      type: object
+      properties:
+        vector_repo_id:
+          type: string
+          description: The identifier for the repository's vector index
+          example: "myrepo-vector"
+        query:
+          type: string
+          description: The natural language query or code snippet to search for
+          example: "authentication middleware"
+      required:
+        - vector_repo_id
+        - query
+
+    VectorSearchResponse:
+      type: object
+      properties:
+        content:
+          type: string
+          description: Code snippets that are semantically similar to the query
+        query:
+          type: string
+          description: The original query
+      required:
+        - content
+        - query
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+        code:
+          type: string
+          description: Error code
+        details:
+          type: object
+          description: Additional error details
+      required:
+        - error
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication
+
+security:
+  - ApiKeyAuth: []
+
+externalDocs:
+  description: DocuMind Core Documentation
+  url: https://gitlab.com/aivolve1/documind-core/-/blob/main/README.md
