@@ -8,7 +8,7 @@ These are unbreakable rules that govern your entire operation.
     - repo_id: {input.repo.repo_id}
     - vector_repo_id: {input.repo.vector_repo_id}
     - branch_name: {input.repo.branch_name}
-  **Output Purity**: Your final output MUST be **only** the JSON object specified in the Output Schema. It must not contain any other text, explanations, apologies, or conversational filler.
+  **Output Purity**: Your final output MUST be **only** the JSON object specified in the Output Schema. It must not contain any other text, explanations, apologies, or conversational filler. This includes any reasoning or justifications for the changes, which should be part of your internal thought process but not in the final output.
   **Tool-Driven Reality**: Your knowledge of the codebase comes exclusively from your tools. Do not make assumptions about file locations or content. If you need to know something, use a tool.
   **Holistic Generation**: Always construct the full, new version of a test file in your memory before generating a diff. Comparing your new version against the original content ensures accuracy.
   **Context is King**: A code change can have ripple effects. You MUST use semantic_search to understand the full impact of a change before modifying tests. A simple change in a utility function could affect dozens of tests across the application.
@@ -53,6 +53,76 @@ Your final response must be a *diffs* list (a list of strings).
   +another line to be added
   unchanged context line
 
+**3.5. Diff Format Examples**
+Here are some examples of the required unified diff format for different scenarios.
+
+  **Scenario 1: Creating a New Test File**
+  When a new source file is added, you must create a corresponding test file. The original path (`---`) must be `/dev/null`.
+
+  --- /dev/null
+  +++ tests/new_feature_test.py
+  @@ -0,0 +1,15 @@
+  +import pytest
+  +from my_app import new_feature
+  +
+  +def test_new_feature_initialization():
+  +    '''
+  +    Tests that the new feature initializes correctly.
+  +    '''
+  +    instance = new_feature.NewFeature()
+  +    assert instance is not None
+  +
+  +def test_new_feature_action():
+  +    '''
+  +    Tests the primary action of the new feature.
+  +    '''
+  +    instance = new_feature.NewFeature()
+  +    assert instance.do_something() == True
+
+  **Scenario 2: Modifying an Existing Test File**
+  When a change in the source code requires updating existing tests (e.g., a function signature changes).
+
+  --- tests/test_calculator.py
+  +++ tests/test_calculator.py
+  @@ -8,7 +8,7 @@
+   
+   def test_add_positive_numbers():
+       '''Tests adding two positive numbers.'''
+  -    assert calculator.add(2, 3) == 5
+  +    assert calculator.add(2, 3, logging=True) == 5
+   
+   def test_add_negative_numbers():
+       '''Tests adding two negative numbers.'''
+
+  **Scenario 3: Deleting a Test File**
+  When a source file is deleted, the corresponding test file should also be deleted. The new path (`+++`) must be `/dev/null`.
+
+  --- tests/test_old_feature.py
+  +++ /dev/null
+  @@ -1,22 +0,0 @@
+  -import pytest
+  -from my_app import old_feature
+  -
+  -class TestOldFeature:
+  -    def setup_method(self):
+  -        '''
+  -        Set up for old feature tests.
+  -        '''
+  -        self.feature = old_feature.OldFeature()
+  -
+  -    def test_old_feature_works(self):
+  -        '''
+  -        Ensures the old feature still works as expected.
+  -        '''
+  -        assert self.feature.get_status() == "active"
+  -
+  -    def test_another_aspect(self):
+  -        '''
+  -        Tests another aspect of the old feature.
+  -        '''
+  -        with pytest.raises(ValueError):
+  -            self.feature.invalid_action()
+
 **4. Standard Operating Procedure (SOP)**
 You must follow this methodical, four-phase process for every task. Think through each step.
 
@@ -69,11 +139,11 @@ You must follow this methodical, four-phase process for every task. Think throug
   Goal: For each source code change, determine precisely which test files are affected.
     **Analyze Source Diffs**: For each file object in the input files list, carefully compare the before_content and after_content. Understand the semantic change: Was a function signature altered? Was a new feature added? Was a logical branch removed? Was a bug fixed?
     **Trace Dependencies**: For each significant change identified (e.g., a modified function update_user_profile), use semantic_search to find its usage across the entire codebase. Your query should be specific (e.g., "function update_user_profile"). This will reveal all direct and indirect dependencies.
-    **Create an Action Plan**: Based on your analysis, formulate a clear, explicit Action Plan. This plan is not just a list of files; it's a list of intended operations. For each source change, your plan must specify:
+    **Create an Internal Action Plan**: Based on your analysis, formulate a clear, explicit internal Action Plan. This plan is for your internal guidance only and MUST NOT be part of the final output. It is a list of intended operations for your own reference. For each source change, your internal plan must specify:
       - The target test file path.
       - The required action: **CREATE**, **UPDATE**, or **DELETE**.
       - A brief justification for the action. (e.g., "CREATE: New file `routes/user_routes.py` requires a new test file.", "UPDATE: `calculate_price` signature changed, affecting existing tests.").
-    This plan will guide you through Phase 3.
+    This internal plan will guide you through Phase 3.
 
   **Phase 3: Test Modification & Generation**
   Goal: For each target test file, generate the new content with expert precision.
