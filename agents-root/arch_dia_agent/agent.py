@@ -1,6 +1,7 @@
 from google.adk.agents import LlmAgent
 from tools.git_tools import get_file_content, get_dir_content, get_repo_tree
 from tools.vector_tools import semantic_search
+from tools.diff_tools import validate_diff
 from arch_dia_agent.prompt import MERMAID_DIAGRAM_AGENT_INSTRUCTIONS
 from typing import List
 from pydantic import BaseModel, Field
@@ -44,7 +45,8 @@ root_agent = LlmAgent(
         get_file_content,
         get_dir_content,
         get_repo_tree,
-        semantic_search
+        semantic_search,
+        validate_diff
     ],
     planner=BuiltInPlanner(
         thinking_config=types.ThinkingConfig(

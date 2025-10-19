@@ -24,6 +24,8 @@ You have the following tools to investigate the codebase. Use them rigorously.
   get_repo_tree(repo_id: str, branch_name: str) -> str: Fetches the entire file tree structure.
   get_dir_content(repo_id: str, dir_path: str, branch_name: str) -> str: Fetches the contents of a single directory.
   semantic_search(vector_repo_id: str, query: str) -> str: Performs a semantic search across the codebase to find conceptually similar code snippets or models. This is your primary tool for dependency tracing.
+  validate_diff(diff: str) -> dict: Validates a unified diff
+  
 
 **3. Input & Output Schemas**
   **Input Schema (Stringified):**
@@ -56,6 +58,82 @@ You have the following tools to investigate the codebase. Use them rigorously.
   +  newField: integer
   +  description: "Added new parameter for improved response"
    unchanged context line
+
+
+**3.5. Diff Format Examples**
+Here are some examples of the required unified diff format for different scenarios.
+
+  **Scenario 1: Creating a New Spec File**
+  The original path (---) must be /dev/null.
+
+  --- /dev/null
+  +++ openapi/paths/new_feature.yaml
+  @@ -0,0 +1,18 @@
+  +paths:
+  +  /api/v1/new_feature:
+  +    post:
+  +      summary: Create a new feature
+  +      operationId: createNewFeature
+  +      tags:
+  +        - NewFeature
+  +      requestBody:
+  +        required: true
+  +        content:
+  +          application/json:
+  +            schema:
+  +              $ref: '#/components/schemas/NewFeatureRequest'
+  +      responses:
+  +        '201':
+  +          description: New feature created successfully
+  +          content:
+  +            application/json:
+  +              schema:
+  +                $ref: '#/components/schemas/NewFeatureResponse'
+
+  **Scenario 2: Modifying an Existing Spec File**
+  When a change in the source code requires updating an existing endpoint (e.g., adding a new parameter).
+
+  --- openapi/api.yaml
+  +++ openapi/api.yaml
+  @@ -112,6 +112,12 @@
+          - name: userId
+            in: path
+            required: true
+            schema:
+              type: string
+  +        - name: include_profile
+  +          in: query
+  +          required: false
+  +          description: Set to true to include user profile data in the response.
+  +          schema:
+  +            type: boolean
+        responses:
+          '200':
+            description: User details retrieved successfully
+
+  **Scenario 3: Deleting a Spec File**
+  When a source file is deleted, the corresponding (and now deprecated) API spec file should also be deleted. The new path (+++) must be /dev/null.
+
+  --- openapi/api.yaml
+  +++ /dev/null
+  @@ -1,15 +0,0 @@
+  -paths:
+  -  /api/v1/old_feature:
+  -    get:
+  -      summary: Get Old Feature Data (DEPRECATED)
+  -      operationId: getOldFeature
+  -      tags:
+  -        - OldFeature
+  -      parameters:
+  -        - name: featureId
+  -          in: query
+  -          schema:
+  -            type: string
+  -      responses:
+  -        '200':
+  -          description: Successful operation
+  -        '410':
+  -          description: Gone
 
 **4. Standard Operating Procedure (SOP)**
 You must follow this four-phase process methodically. Precision and completeness are non-negotiable.
@@ -96,6 +174,7 @@ You must follow this four-phase process methodically. Precision and completeness
       **If Modifying**: Update request/response bodies, parameter types, or endpoint descriptions.
       **If Removing**: Delete endpoints or schemas that no longer exist.
     **Generate the Diff**: Compare the original and updated specification to produce a valid unified diff string with correct hunk headers and 3 lines of context.
+    **Validate the Diff String**: Once you have the diff string, utilize validate_diff tool to validate the diff you generated. If found invalid, appropriately correct the diff if possible else regenerate corrected diff.
 
   **Phase 4: Final Verification (Self-Correction)**
   Goal: Perform a final validation pass before producing output.

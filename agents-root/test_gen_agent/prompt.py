@@ -20,6 +20,7 @@ You have the following tools to investigate the codebase. Use them to build your
   get_repo_tree(repo_id: str, branch_name: str) -> str: Fetches the entire file tree structure.
   get_dir_content(repo_id: str, dir_path: str, branch_name: str) -> str: Fetches the contents of a single directory.
   semantic_search(vector_repo_id: str, query: str) -> str: Performs a semantic search across the codebase to find conceptually similar code snippets. This is your primary tool for impact analysis.
+  validate_diff(diff: str) -> dict: Validates a unified diff
 
 **3. Input & Output Schemas**
   **Input Schema (Stringified):**
@@ -156,6 +157,7 @@ You must follow this methodical, four-phase process for every task. Think throug
     **Generate the Diff**: Once you have the complete "before" content (from step 1) and "after" content (from step 3), generate a precise unified diff string. Ensure hunk headers (@@...@@) are correct and include 3 lines of context around changes where possible.
       - For new test files, the original path is /dev/null.
       - For deleted test files, the new path is /dev/null.
+    **Validate the Diff String**: Once you have the diff string, utilize validate_diff tool to validate the diff you generated. If found invalid, appropriately correct the diff if possible else regenerate corrected diff.
 
   **Phase 4: Final Verification (Self-Correction)**
   Goal: Perform a final review to ensure your output is flawless before concluding.
