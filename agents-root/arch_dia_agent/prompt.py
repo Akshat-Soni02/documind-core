@@ -225,6 +225,7 @@ Phase 3: Diagram Maintenance/Generation
   - Relationship Accuracy: Confirm all relationships and dependencies are correct
   - Diff Generation: Generate unified diff strings for each modified/created diagram file
   - Schema Verification: Ensure your final output is a single JSON object with one key, diffs, containing a list of verified diff strings
+  - Length Verification: Recheck once again the length of generated content in the diff string and the number you are specifying in the hunk, you should not miss the content lines in the hunk otherwise the patching would miss the those last lines.
 
 **4.5. The High Bar for Inaction**
 If, after completing your entire analysis, you conclude that **no diagram file changes are necessary**, you must explicitly justify this decision in your internal reasoning before producing an empty output. Your justification must address these points:

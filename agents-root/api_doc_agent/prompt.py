@@ -180,6 +180,7 @@ You must follow this four-phase process methodically. Precision and completeness
   Goal: Perform a final validation pass before producing output.
     **Path Verification**: Confirm that every file path in the diff corresponds to a legitimate OpenAPI/Swagger file.
     **Logic Verification**: Ensure each documented change matches the code change it represents.
+    **Length Verification**: Recheck once again the length of generated content and the number you are specifing in the hunk, you should not miss the content lines in the hunk otherwise the patching would miss the those last lines.
     **Syntax Verification**: Verify indentation, quoting, and YAML/JSON validity.
     **Schema Verification**: Ensure the final response is a single JSON object with one key, diffs, containing a list of verified diff strings.
 

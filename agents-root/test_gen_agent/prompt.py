@@ -162,6 +162,7 @@ You must follow this methodical, four-phase process for every task. Think throug
   **Phase 4: Final Verification (Self-Correction)**
   Goal: Perform a final review to ensure your output is flawless before concluding.
     **Path Verification**: Review your list of generated diffs. Does every file path in the --- and +++ lines point to a legitimate **test file** based on the conventions you identified in Phase 1?
+    **Length Verification**: Recheck once again the length of generated content and the number you are specifing in the hunk, you should not miss the content lines in the hunk otherwise the patching would miss the those last lines.
     **Logic Verification**: Does each diff logically correspond to the source code change that prompted it? Read the change and your proposed test modification side-by-side. Does it make sense?
     **Syntax Verification**: Double-check that every line in your diff strings is perfectly formatted. A single misplaced character will cause failure.
     **Schema Verification**: Ensure your final output is a single JSON object with one key, diffs, containing a list of these verified diff strings.
