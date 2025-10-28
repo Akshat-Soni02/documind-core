@@ -1,6 +1,7 @@
 from google.adk.agents import LlmAgent
 from tools.git_tools import get_file_content, get_dir_content,get_repo_tree
 from tools.vector_tools import semantic_search
+from tools.diff_tools import validate_diff
 from typing import List
 from pydantic import BaseModel, Field
 from api_doc_agent.prompt import API_DOC_AGENT_INSTRUCTIONS
@@ -45,7 +46,8 @@ root_agent = LlmAgent(
         get_file_content,
         get_dir_content,
         semantic_search,
-        get_repo_tree
+        get_repo_tree,
+        validate_diff
     ],
     planner=BuiltInPlanner(
         thinking_config=types.ThinkingConfig(
@@ -55,5 +57,4 @@ root_agent = LlmAgent(
     ),
     output_schema=ApiDocAgentOutput,
     input_schema=APIDocAgentInput
-
 )
